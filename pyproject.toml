@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oriscore"
+version = "0.1.0"
+description = "Cross-modal affinity inference from frozen ESMFold2 pair representations"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{name = "OriScore Team"}]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "torch>=2.7",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+folding = [
+  "esm @ git+https://github.com/Biohub/esm.git@82ee35553d39169d678f784c8d3f8712ffd7d2c4",
+]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 96
+target-version = "py312"

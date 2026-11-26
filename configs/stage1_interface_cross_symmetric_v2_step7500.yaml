@@ -1,0 +1,31 @@
+release:
+  architecture: interface_cross_symmetric_v2
+  checkpoint_step: 7500
+  training_seed: 329
+  checkpoint_sha256: 8d42a4aae2685614b500558ffb2a2e9b0fe5d7229ec4557b1911850f0ed41993
+  recommended_weights: ema
+  checkpoint_included: false
+
+model:
+  input_pair_dim: 256
+  single_dim: 2560
+  pair_dim: 256
+  num_pair_blocks: 2
+  expansion_ratio: 2
+  dropout: 0.20
+  gradient_checkpointing: false
+  include_distogram_features: false
+  include_contact_map_weighting: false
+  entity_context_enabled: false
+
+feature_contract:
+  esmfold2_repository: biohub/ESMFold2
+  interface_cutoff_angstrom: 15.0
+  pair_blocks:
+    - receptor_to_partner
+    - partner_to_receptor
+  receptor_self_required: false
+  partner_self_required: false
+  esmc_single_required: false
+  regression_output: ranking-oriented score, not calibrated absolute pAffinity
+  classification_output: binding logit and sigmoid probability
